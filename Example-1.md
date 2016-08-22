@@ -52,12 +52,12 @@ By preloading libexray, we could identify the source of exception, which is not 
 
 The exception is thrown from the second frame of the first stack trace:
 
-    29014[29014] #2: /lib64/libstdc++.so.6(_Znwm+0x7d) [0xf76d3b86]
+    31141[31141] #2: /lib/libstdc++.so.6(_Znwj+0x86) [0xf76d3b86]
 
-The function name is mangled as "_Znwm", so demangle it and we know what function failed in libstcd++.so.6.
+The function name is mangled as "_Znwj", so demangle it and we know what function failed in libstcd++.so.6.
 
-    $ c++filt _Znwm  
-    operator new(unsigned long)
+    $ c++filt _Znwj
+    operator new(unsigned int)
 
 ## Root Cause Analysis
 It turned out that the customer configured 2,000 threads within the program, which consumed 2GB of memory for thread stacks. The application also had in-memory database that allocated 1GB of memory. Since it was a 32-bit application, it easily hit the address space limit of 4GB and memory allocation failed. The suggestion was to reduce the number of threads, and instead run a few more instances of the same program to spread the load.
