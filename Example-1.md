@@ -54,7 +54,7 @@ The exception is thrown from the second frame of the first stack trace:
 
     31141[31141] #2: /lib/libstdc++.so.6(_Znwj+0x86) [0xf76d3b86]
 
-The function name is mangled as "_Znwj", so demangle it and we know what function failed in libstcd++.so.6.
+The function name is mangled as "_Znwj", so demangle it and we know what function failed in libstdc++.so.6.
 
     $ c++filt _Znwj
     operator new(unsigned int)
