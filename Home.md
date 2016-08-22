@@ -1,1 +1,1 @@
-Welcome to the exray wiki!
+[[Example 1|Example 1]] - Identifying memory allocation failure.
