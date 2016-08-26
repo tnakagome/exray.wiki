@@ -20,7 +20,7 @@ So the support team raised a ticket and sent the core to the dev team for analys
     #0  0xf77a8430 in __kernel_vsyscall ()
     #1  0xf749c667 in raise () from /lib/libc.so.6
     #2  0xf749dea3 in abort () from /lib/libc.so.6
-    #3  0x08048e98 in main (argc=1, argv=0xffc1d684) at memory.cpp:91
+    #3  0x08048e98 in main (argc=1, argv=0xffc1d684) at Main.cpp:91
 
 This call stack is useless because the root cause (the source of exception) is unknown.
 
