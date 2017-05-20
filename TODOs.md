@@ -1,4 +1,0 @@
-- ~~C++11 compatibility~~
-- ~~wrap things with namespace~~
-- whether or not to use virtual destructors
-- hide destructor, copy constructor, and assignment operator
